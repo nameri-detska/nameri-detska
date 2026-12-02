@@ -14,8 +14,8 @@ import java.util.List;
 import java.util.Optional;
 
 import org.eclipse.microprofile.config.inject.ConfigProperty;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.nameri.detska.kindergarten.data.syncer.facility.KidFacilityOwnershipType;
 import com.nameri.detska.kindergarten.data.syncer.facility.KidFacilityType;
 import com.nameri.detska.kindergarten.data.syncer.ingestion.IngestionServiceException;
@@ -59,7 +59,7 @@ public class MunicipalIngestionService implements KidFacilityIngestionService {
                 .filter(this::isValid)
                 .map(this::toDto)
                 .toList();
-        } catch (IOException e) {
+        } catch (JacksonException | IOException e) {
             throw new IngestionServiceException(e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

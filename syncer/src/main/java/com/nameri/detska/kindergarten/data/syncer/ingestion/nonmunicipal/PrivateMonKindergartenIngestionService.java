@@ -14,8 +14,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.eclipse.microprofile.config.inject.ConfigProperty;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.nameri.detska.kindergarten.data.syncer.facility.KidFacilityOwnershipType;
 import com.nameri.detska.kindergarten.data.syncer.facility.KidFacilityType;
 import com.nameri.detska.kindergarten.data.syncer.ingestion.IngestionServiceException;
@@ -84,7 +84,7 @@ public class PrivateMonKindergartenIngestionService implements KidFacilityIngest
             }
 
             return apiResponse.data().publicInstitutions();
-        } catch (IOException e) {
+        } catch (JacksonException | IOException e) {
             throw new IngestionServiceException(e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -122,7 +122,7 @@ public class PrivateMonKindergartenIngestionService implements KidFacilityIngest
             }
 
             return detailResponse.data().getFirst();
-        } catch (IOException e) {
+        } catch (JacksonException | IOException e) {
             log.error("Failed to fetch detail for institution {}", institution.instid(), e);
             return null;
         } catch (InterruptedException e) {
