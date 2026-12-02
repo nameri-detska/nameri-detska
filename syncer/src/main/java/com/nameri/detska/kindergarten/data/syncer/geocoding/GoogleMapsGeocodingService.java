@@ -2,6 +2,9 @@ package com.nameri.detska.kindergarten.data.syncer.geocoding;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 import jakarta.enterprise.context.ApplicationScoped;
 
@@ -14,9 +17,6 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 
 import org.eclipse.microprofile.config.inject.ConfigProperty;
-import tools.jackson.core.JacksonException;
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.ObjectMapper;
 
 import static com.nameri.detska.kindergarten.data.syncer.geocoding.GeocodingConstants.BG_TO_LATIN;
 import static com.nameri.detska.kindergarten.data.syncer.geocoding.GeocodingConstants.FIELD_ADDRESS_COMPONENTS;

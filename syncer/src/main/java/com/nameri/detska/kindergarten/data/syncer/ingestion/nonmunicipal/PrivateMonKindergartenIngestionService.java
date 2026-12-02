@@ -2,6 +2,8 @@ package com.nameri.detska.kindergarten.data.syncer.ingestion.nonmunicipal;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import jakarta.enterprise.context.ApplicationScoped;
 
@@ -14,8 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.eclipse.microprofile.config.inject.ConfigProperty;
-import tools.jackson.core.JacksonException;
-import tools.jackson.databind.ObjectMapper;
+
 import com.nameri.detska.kindergarten.data.syncer.facility.KidFacilityOwnershipType;
 import com.nameri.detska.kindergarten.data.syncer.facility.KidFacilityType;
 import com.nameri.detska.kindergarten.data.syncer.ingestion.IngestionServiceException;
