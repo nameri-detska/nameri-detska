@@ -7,6 +7,9 @@ import dev.langchain4j.model.chat.request.ChatRequest;
 import dev.langchain4j.model.chat.response.ChatResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 import jakarta.enterprise.context.ApplicationScoped;
 
@@ -17,9 +20,6 @@ import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.nameri.detska.kindergarten.data.syncer.facility.KidFacilityOwnershipType;
 import com.nameri.detska.kindergarten.data.syncer.facility.KidFacilityType;
 import com.nameri.detska.kindergarten.data.syncer.ingestion.KidFacilityDto;
@@ -107,7 +107,7 @@ public class AIPrivateNurseryPdfParser implements PrivateNurseryPdfParser {
 
                 }
             );
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             log.error("Failed to parse Gemini response as JSON. Raw response: {}", aiResponse, e);
             return List.of();
         }

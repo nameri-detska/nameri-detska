@@ -2,6 +2,9 @@ package com.nameri.detska.kindergarten.data.syncer.geocoding;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 import jakarta.enterprise.context.ApplicationScoped;
 
@@ -14,9 +17,6 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 
 import org.eclipse.microprofile.config.inject.ConfigProperty;
-
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import static com.nameri.detska.kindergarten.data.syncer.geocoding.GeocodingConstants.BG_TO_LATIN;
 import static com.nameri.detska.kindergarten.data.syncer.geocoding.GeocodingConstants.FIELD_ADDRESS_COMPONENTS;
@@ -70,7 +70,7 @@ public class GoogleMapsGeocodingService implements GeocodingService {
             }
 
             JsonNode root = objectMapper.readTree(response.body());
-            String status = root.get(FIELD_STATUS).asText();
+            String status = root.get(FIELD_STATUS).asString();
 
             if (STATUS_OK.equals(status)) {
                 JsonNode results = root.get(FIELD_RESULTS);
@@ -89,7 +89,7 @@ public class GoogleMapsGeocodingService implements GeocodingService {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new GeocodingServiceException("Geocoding interrupted for " + address, e);
-        } catch (IOException e) {
+        } catch (JacksonException | IOException e) {
             throw new GeocodingServiceException("Network error geocoding " + address, e);
         } catch (Exception e) {
             throw new GeocodingServiceException("Unexpected error geocoding " + address, e);
@@ -137,8 +137,8 @@ public class GoogleMapsGeocodingService implements GeocodingService {
 
         String lower = locality.toLowerCase();
         for (JsonNode component : components) {
-            String longName = component.path(FIELD_LONG_NAME).asText(null);
-            String shortName = component.path(FIELD_SHORT_NAME).asText(null);
+            String longName = component.path(FIELD_LONG_NAME).asString(null);
+            String shortName = component.path(FIELD_SHORT_NAME).asString(null);
             if (longName != null && longName.toLowerCase().contains(lower)) {
                 return true;
             }
@@ -161,12 +161,12 @@ public class GoogleMapsGeocodingService implements GeocodingService {
                 continue;
             }
             for (JsonNode type : types) {
-                if (TYPE_LOCALITY.equals(type.asText())) {
-                    String name = component.path(FIELD_SHORT_NAME).asText(null);
+                if (TYPE_LOCALITY.equals(type.asString())) {
+                    String name = component.path(FIELD_SHORT_NAME).asString(null);
                     if (name != null && !name.isEmpty()) {
                         return name;
                     }
-                    name = component.path(FIELD_LONG_NAME).asText(null);
+                    name = component.path(FIELD_LONG_NAME).asString(null);
                     if (name != null && !name.isEmpty()) {
                         return name;
                     }
